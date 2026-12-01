@@ -23,83 +23,95 @@ void SomeObj::rm(const std::string& filename) {
 // ---------------- Subtask 2：log / global-log / tag ----------------
 
 void SomeObj::log() {
-    // TODO: 从当前提交沿第一个父提交打印日志
+    repository_.log();
 }
 
 void SomeObj::globalLog() {
-    // TODO: 从所有本地分支、远程跟踪分支和标签出发，输出全部可达提交并按规范排序
+    repository_.globalLog();
 }
 
 void SomeObj::listTags() {
-    // TODO: 按字典序打印所有标签及其目标提交 id
+    repository_.listTags();
 }
 
-void SomeObj::tag(const std::string&) {
-    // TODO: 为当前提交创建轻量标签
+void SomeObj::tag(const std::string& name) {
+    repository_.tag(name);
 }
 
-void SomeObj::tag(const std::string&, const std::string&) {
-    // TODO: 为指定提交或标签所指提交创建轻量标签
+void SomeObj::tag(const std::string& name,
+                  const std::string& revision) {
+    repository_.tag(name, revision);
 }
 
 // ---------------- Subtask 3：status / branch / rm-branch ----------------
 
 void SomeObj::status() {
-    // TODO: 显示分支、暂存区、未暂存修改与未跟踪文件
+    repository_.status();
 }
 
-void SomeObj::branch(const std::string&) {
-    // TODO: 新建指向当前提交的分支，不切换
+void SomeObj::branch(const std::string& name) {
+    repository_.branch(name);
 }
 
-void SomeObj::rmBranch(const std::string&) {
-    // TODO: 删除分支指针，不删除其提交
+void SomeObj::rmBranch(const std::string& name) {
+    repository_.rmBranch(name);
 }
 
 // ---------------- Subtask 4：checkout / reset ----------------
 
-void SomeObj::checkoutBranch(const std::string&) {
-    // TODO: 切换到指定分支
+void SomeObj::checkoutBranch(const std::string& name) {
+    repository_.checkoutBranch(name);
 }
 
-void SomeObj::checkoutFile(const std::string&) {
-    // TODO: 用当前提交中的版本覆盖工作目录中的文件
+void SomeObj::checkoutFile(const std::string& filename) {
+    repository_.checkoutFile(filename);
 }
 
-void SomeObj::checkoutFileInCommit(const std::string&, const std::string&) {
-    // TODO: 用指定 revision 的版本覆盖工作文件，支持标签与 id 缩写
+void SomeObj::checkoutFileInCommit(
+    const std::string& revision,
+    const std::string& filename) {
+    repository_.checkoutFileInCommit(revision, filename);
 }
 
-void SomeObj::reset(const std::string&) {
-    // TODO: 解析 revision，检出指定提交并移动当前分支头
+void SomeObj::reset(const std::string& revision) {
+    repository_.reset(revision);
 }
 
 // ---------------- Subtask 5：merge ----------------
 
-void SomeObj::merge(const std::string&) {
-    // TODO: 将指定分支合并到当前分支
+void SomeObj::merge(const std::string& name) {
+    repository_.merge(name);
 }
+
 
 // ---------------- Bonus-1：add-remote / rm-remote / push / fetch / pull ----------------
 
-void SomeObj::addRemote(const std::string&, const std::string&) {
-    // TODO: 保存远程仓库地址
+void SomeObj::addRemote(
+    const std::string& name,
+    const std::string& path) {
+    repository_.addRemote(name, path);
 }
 
-void SomeObj::rmRemote(const std::string&) {
-    // TODO: 删除远程仓库信息
+void SomeObj::rmRemote(const std::string& name) {
+    repository_.rmRemote(name);
 }
 
-void SomeObj::push(const std::string&, const std::string&) {
-    // TODO: 将当前分支的提交推送到远程分支
+void SomeObj::push(
+    const std::string& remote,
+    const std::string& branch) {
+    repository_.push(remote, branch);
 }
 
-void SomeObj::fetch(const std::string&, const std::string&) {
-    // TODO: 将远程分支的提交与 blob 复制到本地
+void SomeObj::fetch(
+    const std::string& remote,
+    const std::string& branch) {
+    repository_.fetch(remote, branch);
 }
 
-void SomeObj::pull(const std::string&, const std::string&) {
-    // TODO: fetch 后将取回的分支合并到当前分支
+void SomeObj::pull(
+    const std::string& remote,
+    const std::string& branch) {
+    repository_.pull(remote, branch);
 }
 
 // ---------------- Bonus-2：diff / show ----------------

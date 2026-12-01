@@ -7,7 +7,6 @@
 #include <string>
 #include <vector>
 
-// 一个提交中保存的全部信息。
 struct CommitRecord {
     std::string id;
     std::time_t timestamp{0};
@@ -18,20 +17,43 @@ struct CommitRecord {
 
 class Repository {
 public:
-    // main.cpp 的 checkCWD 依赖这个方法，必须保留。
     static std::string getGitliteDir();
 
-    // Subtask 1
     void init();
     void add(const std::string& filename);
     void commit(const std::string& message);
     void rm(const std::string& filename);
 
+    void log();
+    void globalLog();
+    void listTags();
+    void tag(const std::string& name);
+    void tag(const std::string& name,
+             const std::string& revision);
+
+    void status();
+    void branch(const std::string& name);
+    void rmBranch(const std::string& name);
+
+    void checkoutBranch(const std::string& name);
+    void checkoutFile(const std::string& filename);
+    void checkoutFileInCommit(const std::string& revision,
+                              const std::string& filename);
+    void reset(const std::string& revision);
+    void merge(const std::string& name);
+    void addRemote(const std::string& name,
+                   const std::string& path);
+    void rmRemote(const std::string& name);
+    void push(const std::string& remote,
+              const std::string& branch);
+    void fetch(const std::string& remote,
+               const std::string& branch);
+    void pull(const std::string& remote,
+              const std::string& branch);
+
 private:
     struct IndexState {
-        // 文件名 -> 暂存的文件内容 SHA-1
         std::map<std::string, std::string> additions;
-        // 已暂存删除的文件名
         std::set<std::string> deletions;
     };
 
@@ -45,8 +67,10 @@ private:
     static CommitRecord readCommit(const std::string& id);
     static std::string writeCommit(CommitRecord commit);
 
-    static std::string writeBlob(const std::vector<unsigned char>& content);
-    static std::vector<unsigned char> readBlob(const std::string& id);
+    static std::string writeBlob(
+        const std::vector<unsigned char>& content);
+    static std::vector<unsigned char> readBlob(
+        const std::string& id);
     static std::string hashFile(const std::string& filename);
 
     static IndexState loadIndex();
@@ -57,6 +81,23 @@ private:
     static bool pathExists(const std::string& path);
     static bool pathIsFile(const std::string& path);
     static void removeWorkingFile(const std::string& filename);
+
+    static std::string resolveRevision(
+        const std::string& revision);
+    static std::string formatCommit(
+        const CommitRecord& commit);
+
+    static bool hasUntrackedObstacle(
+        const CommitRecord& current,
+        const CommitRecord& target);
+    static void checkoutCompleteSnapshot(
+        const CommitRecord& current,
+        const CommitRecord& target);
+        static std::string remoteDirectory(
+        const std::string& remote);
+    static void copyObjectFiles(
+        const std::string& sourceGitlite,
+        const std::string& targetGitlite);
 };
 
 #endif // REPOSITORY_H
