@@ -5,19 +5,19 @@ SomeObj::SomeObj() {}
 // ---------------- Subtask 1：init / add / commit / rm ----------------
 
 void SomeObj::init() {
-    // TODO: 创建 .gitlite 目录、initial commit 与 master 分支
+    repository_.init();
 }
 
-void SomeObj::add(const std::string&) {
-    // TODO: 将文件的当前内容加入暂存区
+void SomeObj::add(const std::string& filename) {
+    repository_.add(filename);
 }
 
-void SomeObj::commit(const std::string&) {
-    // TODO: 将暂存区保存为新提交，并推进当前分支
+void SomeObj::commit(const std::string& message) {
+    repository_.commit(message);
 }
 
-void SomeObj::rm(const std::string&) {
-    // TODO: 将文件取消暂存，或标记为待删除
+void SomeObj::rm(const std::string& filename) {
+    repository_.rm(filename);
 }
 
 // ---------------- Subtask 2：log / global-log / tag ----------------

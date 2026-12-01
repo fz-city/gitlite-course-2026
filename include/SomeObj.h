@@ -3,6 +3,8 @@
 
 #include <string>
 
+#include "Repository.h"
+
 // main.cpp 的命令门面。main.cpp 不可修改，故本类声明不可改动；
 // 请在 src/SomeObj.cpp 中实现各命令，具体逻辑建议拆分到自行设计的类中。
 class SomeObj {
@@ -42,6 +44,9 @@ public:
     void diffBetween(const std::string& rev1, const std::string& rev2);// gitlite diff [revision1] [revision2]
     void show();                                                    // gitlite show
     void show(const std::string& rev);                              // gitlite show [revision]
+
+private:
+    Repository repository_;
 };
 
 #endif // SOME_OBJ_H
