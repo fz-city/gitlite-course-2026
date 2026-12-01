@@ -4,9 +4,23 @@ project(gitlite LANGUAGES CXX)
 # TODO: 请在此处自行完成项目的编译配置。
 #
 # 要求：
-# 1. 在 build/ 中创建一个名称为 gitlite 的可执行目标；
-# 2. 将 main.cpp 和所有需要的实现文件加入该目标；
-# 3. 自行设置所需的 C++ 标准、头文件目录和编译选项。
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_executable(gitlite
+    main.cpp
+    src/Utils.cpp
+    src/GitliteException.cpp
+    src/Repository.cpp
+    src/Commit.cpp
+    src/SomeObj.cpp
+)
+
+target_include_directories(gitlite PRIVATE
+    ${CMAKE_SOURCE_DIR}
+    ${CMAKE_SOURCE_DIR}/include
+)
 
 
 # ==================== ACMOJ 配置（请勿删除）====================
